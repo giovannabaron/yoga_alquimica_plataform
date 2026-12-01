@@ -149,6 +149,12 @@ export default function Entrar() {
               />
             </div>
 
+            {criarConta && (
+              <p style={{ fontSize: "0.85rem", color: "#6b7280" }}>
+                Ao criar sua conta, seus dados (nome e e-mail) serão usados apenas para seu acesso à plataforma e à sua assinatura.
+              </p>
+            )}
+
             <button className="portal-button" type="submit" disabled={carregando}>
               {carregando ? "Aguarde..." : criarConta ? "Criar conta" : "Entrar"}
             </button>

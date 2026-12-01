@@ -261,20 +261,31 @@ export default function Admin() {
           <section className="admin-panel">
             <h2>Aulas cadastradas ({aulas.length})</h2>
             {aulas.length === 0 && <p>Nenhuma aula cadastrada ainda.</p>}
-            <div className="admin-list">
-              {aulas.map((aula) => (
-                <div key={aula.id} className="admin-list-row">
-                  <div>
-                    <strong>{aula.titulo}</strong>
-                    <p>
-                      {new Date(aula.liberada_em).toLocaleDateString("pt-BR")}
-                      {" · "}{aula.nivel}{aula.gratuita ? " · gratuita" : ""}
-                    </p>
+            {NIVEIS.map((nivelItem) => {
+              const aulasDoNivel = aulas.filter((aula) => aula.nivel === nivelItem.valor);
+
+              if (aulasDoNivel.length === 0) return null;
+
+              return (
+                <div className="admin-level-group" key={nivelItem.valor}>
+                  <h3>{nivelItem.rotulo} ({aulasDoNivel.length})</h3>
+                  <div className="admin-carousel">
+                    {aulasDoNivel.map((aula) => (
+                      <div key={aula.id} className="admin-list-row">
+                        <div>
+                          <strong>{aula.titulo}</strong>
+                          <p>
+                            {new Date(aula.liberada_em).toLocaleDateString("pt-BR")}
+                            {" · "}{aula.nivel}{aula.gratuita ? " · gratuita" : ""}
+                          </p>
+                        </div>
+                        <button type="button" onClick={() => apagarAula(aula.id, aula.titulo)}>Apagar</button>
+                      </div>
+                    ))}
                   </div>
-                  <button type="button" onClick={() => apagarAula(aula.id, aula.titulo)}>Apagar</button>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </section>
 
           <section className="admin-panel admin-panel-wide">
