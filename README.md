@@ -22,31 +22,11 @@ Plataforma web para acesso a aulas de yoga, gerenciamento de assinaturas e admin
 - Painel administrativo para cadastrar e remover aulas
 - Gestão da validade das assinaturas dos usuários
 
-## Desenvolvimento
+## Produção
 
-Instale as dependências:
+A plataforma está publicada em:
 
-```bash
-npm install
-```
-
-Inicie o servidor local:
-
-```bash
-npm run dev
-```
-
-Gere a versão de produção:
-
-```bash
-npm run build
-```
-
-Execute a verificação de lint:
-
-```bash
-npm run lint
-```
+https://yogaalquimica.vercel.app/
 
 ## Configuração
 
