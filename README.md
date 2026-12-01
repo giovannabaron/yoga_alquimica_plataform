@@ -1,16 +1,58 @@
-# React + Vite
+# Yoga Alquímica
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Plataforma web para acesso a aulas de yoga, gerenciamento de assinaturas e administração de conteúdo.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- React Router
+- Supabase
+- Mercado Pago
 
-## React Compiler
+## Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Cadastro e acesso de usuários
+- Aviso de uso dos dados durante a criação da conta
+- Assinaturas mensais e anuais
+- Pagamento por Pix
+- Área de aulas organizadas por nível
+- Carrosséis horizontais para navegação pelas aulas
+- Aulas gratuitas disponíveis sem assinatura
+- Painel administrativo para cadastrar e remover aulas
+- Gestão da validade das assinaturas dos usuários
 
-## Expanding the Oxlint configuration
+## Desenvolvimento
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Inicie o servidor local:
+
+```bash
+npm run dev
+```
+
+Gere a versão de produção:
+
+```bash
+npm run build
+```
+
+Execute a verificação de lint:
+
+```bash
+npm run lint
+```
+
+## Configuração
+
+O projeto utiliza Supabase para autenticação, banco de dados e funções serverless. As configurações de ambiente devem ser definidas no painel do provedor utilizado pelo projeto.
+
+Consulte também:
+
+- `supabase/PAGAMENTOS.md` para detalhes da integração de pagamentos
+- `supabase/config.toml` para configurações locais do Supabase
